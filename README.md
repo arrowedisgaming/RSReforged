@@ -152,7 +152,7 @@ All settings live under *Configure Settings → Module Settings → RSReforged*.
 - **Hide NPC Roll Results** — for actors players don't own, hide modified totals on d20 rolls so only the natural die shows; choose Off, NPC attacks only, or all NPC d20 rolls (damage always visible)
 - **Hidden Roll Style** — when a roll is hidden (see above), choose whether to mask the total and show the natural d20 (**Hide Total**, default) or show the final total while masking the die value and modifiers (**Hide Breakdown**)
 - **Manual Damage Mode** — require an explicit click to roll damage, instead of auto-rolling on hit
-- **Damage Apply UI** — choose dnd5e's per-target tray or RSReforged's quick apply buttons
+- **Damage Apply UI** — choose dnd5e's per-target tray, which works out each target's damage including on a successful save, or RSReforged's quick apply buttons
 - **RSReforged Apply Button Targets** — selected vs. targeted tokens, with priority modes for the RSReforged quick-button UI
 - **Confirm Retroactive {Advantage, Crits}** — gate retroactive edits behind a confirm dialog
 

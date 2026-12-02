@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The native Apply tray's buttons now match RSReforged's.** With *Damage Apply UI* set to dnd5e Native Per-Target Tray, the multiplier row and Apply button on RSReforged cards use RSReforged's button style. dnd5e still works out who's targeted, each target's damage, and the change on a successful save. Each target's own multiplier menu keeps dnd5e's look. Fixes [#44](https://github.com/arrowedisgaming/RSReforged/issues/44).
+
 ## [6.0.7] — 2026-11-25
 
 ### Fixed

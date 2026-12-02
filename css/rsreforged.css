@@ -387,6 +387,60 @@
 .rsr-card .dice-formula { text-align: center; margin-bottom: 4px; }
 .rsr-card .supplement { margin: 4px 0 0; }
 .rsr-card damage-application { margin-top: 6px; }
+
+/* Native Apply tray (issue #44): give the main multiplier row and the Apply button the
+   look of RSReforged's quick buttons. dnd5e builds these controls and does the per-target
+   math, so they are restyled in place. The row is reached through `.multiplier-row >`
+   because each target pill's pane reuses the same button classes and keeps dnd5e's look.
+   Surfaces go through Foundry's button variables, never `background`, so the pressed fill
+   keeps working. */
+.rsr-card damage-application .multiplier-row > .damage-multipliers {
+	display: flex;
+	gap: 2px;
+}
+
+.rsr-card damage-application .multiplier-row > .damage-multipliers > .multiplier-button.split-control {
+	--button-background-color: var(--dnd5e-chat-button-background);
+	--button-border-color: var(--dnd5e-chat-button-border);
+	block-size: 22px;
+	min-inline-size: 22px;
+	padding: 0 3px;
+	border: 1px solid var(--button-border-color);
+	border-radius: 4px;
+	box-shadow: none;
+	font-size: var(--font-size-12);
+	font-weight: bold;
+	line-height: 22px;
+}
+
+.rsr-card damage-application .multiplier-row > .damage-multipliers > .multiplier-button.split-control[aria-pressed="true"] {
+	--button-background-color: var(--control-active-background-color);
+	border-color: var(--control-active-border-color);
+}
+
+.rsr-card damage-application .multiplier-row > .damage-multipliers > .multiplier-button.split-control:hover {
+	border-color: var(--control-hover-border-color);
+	box-shadow: 0 0 5px var(--dnd5e-color-gold);
+}
+
+/* Pressed already uses the gold border, so keyboard focus gets its own indicator. */
+.rsr-card damage-application .multiplier-row > .damage-multipliers > .multiplier-button.split-control:focus-visible,
+.rsr-card damage-application .card-tray .apply-button:focus-visible {
+	outline: 2px solid var(--color-text-primary);
+	outline-offset: 1px;
+}
+
+.rsr-card damage-application .card-tray .apply-button {
+	block-size: 26px;
+	font-size: var(--font-size-14);
+	font-variant: normal;
+	font-weight: bold;
+	line-height: 26px;
+}
+
+.rsr-card damage-application .card-tray .apply-button i {
+	font-size: var(--font-size-14);
+}
 /* The 5.3 supplement colours assumed a light card; follow dnd5e 6's theme tokens. */
 .rsr-card .rsr-supplement { color: var(--color-text-secondary); }
 .rsr-card .rsr-supplement > strong { color: var(--color-text-primary); }
