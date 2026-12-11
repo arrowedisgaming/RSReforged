@@ -29,3 +29,7 @@ docs/outreach-drafts.md
 # of a PR (e.g. #22); kept for convenient editing but never shipped as docs.
 docs/pr-*-review.md
 docs/pr-*-test-plan.md
+
+# Local-only session closeout notes (/done). Kept on disk for the next session's
+# context, never committed.
+SESSION_NOTES.md
