@@ -394,14 +394,19 @@
    because each target pill's pane reuses the same button classes and keeps dnd5e's look.
    Surfaces go through Foundry's button variables, never `background`, so the pressed fill
    keeps working. */
+/* dnd5e pushes the strip to the far edge with an auto margin; fill the row instead, so the
+   buttons start beside the slider icon and share the width evenly. */
 .rsr-card damage-application .multiplier-row > .damage-multipliers {
 	display: flex;
+	flex: 1;
 	gap: 2px;
+	margin-inline-start: 0;
 }
 
 .rsr-card damage-application .multiplier-row > .damage-multipliers > .multiplier-button.split-control {
 	--button-background-color: var(--dnd5e-chat-button-background);
 	--button-border-color: var(--dnd5e-chat-button-border);
+	flex: 1;
 	block-size: 22px;
 	min-inline-size: 22px;
 	padding: 0 3px;
