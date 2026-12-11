@@ -6,10 +6,14 @@ import { JSDOM } from "jsdom";
 // guard the scope of those rules only. Appearance is checked live: jsdom has no layout
 // and no Foundry theme.
 
-const TRAY = /multiplier-button|damage-multipliers|apply-button/;
-// The main multiplier row and the tray's Apply button, on RSReforged cards only. dnd5e
-// reuses the multiplier classes inside each target pill's pane, which keeps dnd5e's look.
-const ALLOWED = /^\.rsr-card damage-application (\.multiplier-row > \.damage-multipliers|\.card-tray \.apply-button)/;
+// Every class dnd5e shares between the main row, the Apply button, and the target panes.
+const TRAY = /multiplier-button|damage-multipliers|apply-button|split-control|menu-multipliers|multiplier-row|target-pill/;
+// The main multiplier row and the tray's Apply button, on RSReforged cards only, matched
+// whole. dnd5e reuses the multiplier classes inside each target pill's pane, which keeps
+// dnd5e's look, so a selector that merely starts like one of these is an offender.
+const MULT = String.raw`\.multiplier-row > \.damage-multipliers( > \.multiplier-button\.split-control(\[aria-pressed="true"\]|:hover|:focus-visible)?)?`;
+const APPLY = String.raw`\.card-tray \.apply-button(:focus-visible| i)?`;
+const ALLOWED = new RegExp(String.raw`^\.rsr-card damage-application (${MULT}|${APPLY})$`);
 
 const splitList = text => text.split(/,(?![^(]*\))/).map(s => s.trim());
 
@@ -53,5 +57,24 @@ describe("native Apply tray styles (issue #44)", () => {
             .toEqual(["effect-application .apply-button"]);
         expect(offenders(".rsr-card damage-application .damage-multipliers .multiplier-button { color: inherit }"))
             .toHaveLength(1);
+    });
+
+    it("catches rules that reach the target panes through dnd5e's shared classes", () => {
+        for (const selector of [
+            ".rsr-card damage-application .split-control",
+            ".rsr-card target-pill .menu-multipliers button",
+            ".rsr-card damage-application .multiplier-row button"
+        ]) {
+            expect(offenders(`${selector} { padding: 0 }`)).toEqual([selector]);
+        }
+    });
+
+    it("catches a selector that only starts like an allowed one", () => {
+        for (const selector of [
+            ".rsr-card damage-application .multiplier-row > .damage-multipliers .menu-multipliers",
+            ".rsr-card damage-application .card-tray .apply-button-x"
+        ]) {
+            expect(offenders(`${selector} { padding: 0 }`)).toEqual([selector]);
+        }
     });
 });
