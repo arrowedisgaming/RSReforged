@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.9] — 2026-12-11
+
+### Changed
+
+- **Revealing or concealing a card takes less work in worlds with long chat histories.** On dnd5e 6, each affected roll now looks up its card directly instead of searching the entire chat history to check who can see it.
+
 ## [6.0.8] — 2026-12-11
 
 ### Changed
@@ -437,7 +443,8 @@ The first RSReforged release. Forked from [MangoFVTT/fvtt-ready-set-roll-5e@v3.5
 - **MangoFVTT** — author and maintainer of upstream Ready Set Roll for D&D5e (the direct ancestor of this fork).
 - **RedReign** — author of the original [Better Rolls for 5e](https://github.com/RedReign/FoundryVTT-BetterRolls5e), which RSR is a rewrite of.
 
-[Unreleased]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.8...HEAD
+[Unreleased]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.9...HEAD
+[6.0.9]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.8...release-6.0.9
 [6.0.8]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.7...release-6.0.8
 [6.0.7]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.6...release-6.0.7
 [6.0.6]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.5...release-6.0.6
