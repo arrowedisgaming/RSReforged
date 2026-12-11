@@ -133,8 +133,12 @@ export async function cascadeUsageAudience(parent, changes, userId) {
  */
 export async function restoreRollAudience(message, changes, userId) {
     if (userId !== game.user.id || !('whisper' in changes || 'blind' in changes)) return;
-    const parent = allMessages().find(candidate => isRsrUsageCard(candidate) && belongsTo(message, candidate.id));
-    if (parent) await matchUsageAudience(parent, [message]);
+    if (!FOLDED_TYPES.has(message.type)) return;
+    // Older Damage-button rolls have only an origin. A conflicting link must never fall back to it.
+    const parentId = message.flags?.[MODULE_SHORT]?.parentId ? getRsrParentId(message) : getOriginId(message);
+    if (!parentId) return;
+    const parent = game.messages.get(parentId);
+    if (isRsrUsageCard(parent)) await matchUsageAudience(parent, [message]);
 }
 
 /**

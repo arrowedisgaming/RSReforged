@@ -394,6 +394,28 @@ it("has the user whose roll update landed late give the roll its card's audience
     ]);
 });
 
+it("restores visibility by ID without scanning chat or trusting conflicting origins", async () => {
+    const gm = world.as(await world.connect("gm"));
+    world.add(whispered(rsrUsage("card", "gm")));
+    world.add(whispered(rsrUsage("other", "gm")));
+    world.add({ ...oldFolded("linked", "card", "gm"), system: {} });
+    world.add(unlinked("legacy", "card", "gm"));
+    world.add({ ...folded("conflict", "card", "gm"), system: { origin: "other" } });
+    world.add(unlinked("save", "card", "gm", "save"));
+    const messages = gm.game.messages;
+    const scan = vi.spyOn(messages, "values");
+
+    for (const id of ["linked", "legacy", "conflict", "save", "card"]) {
+        await gm.cleanup.restoreRollAudience(messages.get(id), { whisper: [] }, "gm");
+    }
+
+    expect(world.updates.flatMap(update => update.changes)).toEqual([
+        { _id: "linked", whisper: ["gm"], blind: false },
+        { _id: "legacy", whisper: ["gm"], blind: false }
+    ]);
+    expect(scan).not.toHaveBeenCalled();
+});
+
 it("leaves an updated roll alone when it has its card's audience, has no RSR card, or its audience was not what changed", async () => {
     const gm = await world.connect("gm");
     world.add(whispered(rsrUsage("card", "gm")));
