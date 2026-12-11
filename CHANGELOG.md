@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.8] — 2026-12-11
+
 ### Changed
 
-- **The native Apply tray's buttons now match RSReforged's.** With *Damage Apply UI* set to dnd5e Native Per-Target Tray, the multiplier row and Apply button on RSReforged cards use RSReforged's button style. dnd5e still works out who's targeted, each target's damage, and the change on a successful save. Each target's own multiplier menu keeps dnd5e's look. Fixes [#44](https://github.com/arrowedisgaming/RSReforged/issues/44).
+- **The native Apply tray's buttons now match RSReforged's.** With *Damage Apply UI* set to dnd5e Native Per-Target Tray, the multiplier row and Apply button on RSReforged cards use RSReforged's button style, and the multipliers spread evenly across the row. dnd5e still works out who's targeted, each target's damage, and the change on a successful save. Each target's own multiplier menu keeps dnd5e's look. Fixes [#44](https://github.com/arrowedisgaming/RSReforged/issues/44).
 
 ## [6.0.7] — 2026-11-25
 
@@ -435,7 +437,8 @@ The first RSReforged release. Forked from [MangoFVTT/fvtt-ready-set-roll-5e@v3.5
 - **MangoFVTT** — author and maintainer of upstream Ready Set Roll for D&D5e (the direct ancestor of this fork).
 - **RedReign** — author of the original [Better Rolls for 5e](https://github.com/RedReign/FoundryVTT-BetterRolls5e), which RSR is a rewrite of.
 
-[Unreleased]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.7...HEAD
+[Unreleased]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.8...HEAD
+[6.0.8]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.7...release-6.0.8
 [6.0.7]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.6...release-6.0.7
 [6.0.6]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.5...release-6.0.6
 [6.0.5]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.4...release-6.0.5
