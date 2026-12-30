@@ -256,10 +256,23 @@ export async function renderNativeMessage(message, suppliedHtml) {
     const html = suppliedHtml instanceof HTMLElement ? suppliedHtml : suppliedHtml?.[0];
     if (!html) return;
     html.classList.remove(HIDDEN_ORIGINAL);
-    if (isFoldedRoll(message)) {
+    const folded = isFoldedRoll(message);
+    if (folded) {
         managedRows.add(html);
         // Its card was deleted and it awaits deletion itself: never flash it.
         if (isOrphanedRoll(message)) html.classList.add(HIDDEN_ORIGINAL);
+    }
+    // dnd5e can still supply mastery, property rows and flavor for private rolls.
+    // Keep the blind author's native usage buttons. The rolls are separate messages.
+    const ownBlindUsage = message.type === 'usage' && message.blind && message.isAuthor;
+    const flags = message.flags?.[MODULE_SHORT];
+    if (message.isContentVisible === false && !ownBlindUsage && (folded || flags?.workflowVersion === 2
+        || (checkTypes.has(message.type) && flags?.quickRoll))) {
+        renders.delete(html);
+        html.querySelectorAll('.message-header .flavor-text').forEach(node => node.remove());
+        html.querySelector('.message-content')?.replaceChildren(game.i18n.localize(`${MODULE_SHORT}.chat.hide`));
+        scheduleReconcile();
+        return;
     }
     if (message.type !== 'usage') {
         if (checkTypes.has(message.type)) await renderNativeCheck(message, html);
@@ -350,7 +363,6 @@ const checkTypes = new Set(['check', 'save']);
 async function renderNativeCheck(message, html) {
     const styled = message.flags?.[MODULE_SHORT]?.quickRoll
         || SettingsUtility.getSettingValue(SETTING_NAMES.QUICK_VANILLA_ENABLED);
-    // A private roll's content is dnd5e's to withhold; leave its placeholder alone.
     if (!styled || !message.isContentVisible) return;
     const content = html.querySelector('.message-content');
     const rows = [...(content?.querySelectorAll(':scope > .icon-row') ?? [])].filter(row => row.querySelector('.dice-roll'));

@@ -106,6 +106,8 @@ Click *Install*. Foundry downloads the latest release and adds RSReforged to you
 
 Skill checks, ability checks, saving throws, tool checks, and item activities all roll straight to chat without the standard dnd5e dialog. Each category can be toggled independently in the module settings, or disable everything in one place with the *Use Vanilla Rolls with RSReforged Styling* master switch at the top — when that's on, dnd5e's normal roll dialogs are used everywhere and the per-category toggles are ignored. Hold the dnd5e *Skip Dialog* modifier (Shift by default) to invert RSReforged's quick-roll default and use the normal dnd5e dialog for one roll.
 
+For **Versatile** weapons, hold **V** while clicking the attack to quick-roll two-handed damage. Click without **V** for one-handed damage. Choose the mode before rolling. The card has no button to switch modes afterward. You can rebind **Use Versatile Two-Handed** in Foundry’s **Configure Controls**.
+
 For weapons with the Ammunition property, quick rolls prefer the first available equipped ammunition item. When no ammunition is equipped, RSReforged reuses the last usable ammunition used for that weapon's attack, then falls back to the first available option. Hold the **Skip Dialog** modifier (Shift by default) to choose a different ammunition type for one attack; dnd5e records it as the last-used option.
 
 Hold the *Advantage* or *Disadvantage* modifier while clicking to roll in that mode, including any extra dice from features like Elven Accuracy. The chat card highlights the kept die.
@@ -149,6 +151,7 @@ All settings live under *Configure Settings → Module Settings → RSReforged*.
 
 - **Quick Roll for {Skills, Abilities, Tools, Activities}** — toggle each category independently
 - **Always Roll Multiple Dice** — show two d20s on every roll, not just advantage or disadvantage
+- **Private rolls** — On dnd5e 6, bystanders who cannot see an RSReforged quick roll see only `???` in the card body if Foundry shows them a placeholder. When you make a blind roll, you keep the native action buttons on your item card while the results stay hidden. Masking a public NPC result leaves the action visible.
 - **Hide NPC Roll Results** — for actors players don't own, hide modified totals on d20 rolls so only the natural die shows; choose Off, NPC attacks only, or all NPC d20 rolls (damage always visible)
 - **Hidden Roll Style** — when a roll is hidden (see above), choose whether to mask the total and show the natural d20 (**Hide Total**, default) or show the final total while masking the die value and modifiers (**Hide Breakdown**)
 - **Manual Damage Mode** — require an explicit click to roll damage, instead of auto-rolling on hit

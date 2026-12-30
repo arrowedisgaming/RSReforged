@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.10] — 2026-12-30
+
+### Fixed
+
+- On dnd5e 6, private RSReforged quick rolls hide action details such as weapon properties and mastery from bystanders. Players making blind rolls keep their item card controls while the results stay hidden. [#26](https://github.com/arrowedisgaming/RSReforged/issues/26)
+
+### Documentation
+
+- Documented the **V** shortcut for two-handed Versatile attacks. [#54](https://github.com/arrowedisgaming/RSReforged/issues/54)
+
 ## [6.0.9] — 2026-12-11
 
 ### Changed
@@ -443,7 +453,8 @@ The first RSReforged release. Forked from [MangoFVTT/fvtt-ready-set-roll-5e@v3.5
 - **MangoFVTT** — author and maintainer of upstream Ready Set Roll for D&D5e (the direct ancestor of this fork).
 - **RedReign** — author of the original [Better Rolls for 5e](https://github.com/RedReign/FoundryVTT-BetterRolls5e), which RSR is a rewrite of.
 
-[Unreleased]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.9...HEAD
+[Unreleased]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.10...HEAD
+[6.0.10]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.9...release-6.0.10
 [6.0.9]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.8...release-6.0.9
 [6.0.8]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.7...release-6.0.8
 [6.0.7]: https://github.com/arrowedisgaming/RSReforged/compare/release-6.0.6...release-6.0.7

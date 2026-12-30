@@ -352,9 +352,53 @@ it("replaces a quick-rolled check's compact roll row with RSR's, keeping dnd5e's
     expect(html.querySelector('.message-header .rsr-addon-bonus-btn[data-type="skill"]')).not.toBeNull();
 });
 
-it("leaves dialog-rolled and private checks as dnd5e rendered them", async () => {
+it.each(["usage", "attack", "damage", "healing", "generic", "check", "save"])(
+    "withholds the entire private %s card even when dnd5e supplies action details", async type => {
+        const html = checkHtml();
+        html.querySelector(".chat-card").innerHTML = `
+            <img src="glaive.webp"><h3>Glaive +3</h3><p class="card-description">Description</p>
+            <p class="supplement">Graze</p><ul class="pills"><li>Reach</li></ul>`;
+        const message = type === "usage" ? usageParent([])
+            : ["check", "save"].includes(type) ? checkMessage()
+            : { flags: { rsreforged: { parentId: "parent" } } };
+        await renderer.renderNativeMessage({ ...message, type, isContentVisible: false }, html);
+        expect(html.querySelector(".message-content").innerHTML).toBe("rsreforged.chat.hide");
+        expect(html.querySelector(".flavor-text")).toBeNull();
+        expect(html.querySelector(".message-sender").textContent).toBe("Azer");
+    }
+);
+
+it("keeps the blind author's native actions without folding in results", async () => {
+    const html = manualUsageHtml(["rollDamage", "rollSave"]);
+    const original = html.innerHTML;
+    const card = usageParent([nativeChild("attack", "attack", "").message]);
+    await renderer.renderNativeMessage({ ...card, blind: true, isAuthor: true, isContentVisible: false }, html);
+    expect(html.innerHTML).toBe(original);
+});
+
+it.each(["attack", "damage"])("masks a blind %s even for its author", async type => {
+    const { node, message } = nativeChild("roll", type, "<div>Glaive +3: 19</div>");
+    message.flags.rsreforged = { workflowVersion: 2, parentId: "parent" };
+    await renderer.renderNativeMessage({ ...message, blind: true, isAuthor: true, isContentVisible: false }, node);
+    expect(node.querySelector(".message-content").textContent).toBe("rsreforged.chat.hide");
+});
+
+it("hides the blind usage card from a bystander", async () => {
+    const html = manualUsageHtml(["rollDamage", "rollSave"]);
+    await renderer.renderNativeMessage({ ...usageParent([]), blind: true, isAuthor: false, isContentVisible: false }, html);
+    expect(html.querySelector(".message-content").textContent).toBe("rsreforged.chat.hide");
+});
+
+it("keeps action details for an authorized viewer of a whispered card", async () => {
+    const html = usageHtml();
+    html.querySelector(".chat-card").prepend("Glaive +3");
+    await renderer.renderNativeMessage({ ...usageParent([]), whisper: ["gm"], blind: true }, html);
+    expect(html.textContent).toContain("Glaive +3");
+});
+
+it("leaves unmanaged checks as dnd5e rendered them", async () => {
     const { renderRsrCheck } = await import("../src/utils/native-card.js");
-    for (const message of [checkMessage({ quickRoll: false }), checkMessage({ isContentVisible: false })]) {
+    for (const message of [checkMessage({ quickRoll: false }), checkMessage({ quickRoll: false, isContentVisible: false })]) {
         const html = checkHtml();
         await renderer.renderNativeMessage(message, html);
         expect(html.querySelector(".icon-row .dice-roll")).not.toBeNull();
